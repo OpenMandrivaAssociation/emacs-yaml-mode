@@ -2,11 +2,13 @@
 
 Summary:	Major mode for editing YAML file
 Name:		emacs-%{rname}
-Version:	0.0.4
-Release:	5
+Version:	0.0.13
+Release:	1
 Epoch:		1
+# GitHub tag archive. The lookaside name is the archive root, not v0.0.13.tar.gz.
+# https://github.com/yoshiki/yaml-mode/archive/refs/tags/v0.0.13.tar.gz
 Source0:	%{rname}-%{version}.tar.gz
-URL:		https://github.com/yoshiki/yaml-mode/tree/master
+URL:		https://github.com/yoshiki/yaml-mode
 License:	GPLv3+
 Group:		Editors
 Requires:	emacs >= 22.0
@@ -17,7 +19,7 @@ BuildArch:    	noarch
 YAML mode is a major Emacs mode for editing YAML.
 
 %prep
-%setup -q -n yoshiki-yaml-mode-bce5aa195f30734b2f559ee36065e6c96b36986e/
+%setup -q -n %{rname}-%{version}
 
 %build
 emacs -batch -q -no-site-file -f batch-byte-compile %{rname}.el 
